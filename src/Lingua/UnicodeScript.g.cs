@@ -3,7 +3,7 @@ using static Lingua.UnicodeScript;
 
 namespace Lingua;
 
-///<summary>Unicode script information, version 17.0.0</summary>
+///<summary>Unicode script information, version 18.0.0</summary>
 public enum UnicodeScript
 {
     ///<summary>Unicode script for "Unknown"</summary>
@@ -356,6 +356,12 @@ public enum UnicodeScript
     TolongSiki,
     ///<summary>Unicode script for "Beria Erfe"</summary>
     BeriaErfe,
+    ///<summary>Unicode script for "Jurchen"</summary>
+    Jurchen,
+    ///<summary>Unicode script for "Proto Cuneiform"</summary>
+    ProtoCuneiform,
+    ///<summary>Unicode script for "Seal"</summary>
+    Seal,
 }
 
 /// <summary>
@@ -411,13 +417,11 @@ public static class UnicodeScriptInfo
         0x0487, // 0487..052F; Cyrillic
         0x0530, // 0530; Unknown
         0x0531, // 0531..0556; Armenian
-        0x0557, // 0557..0558; Unknown
-        0x0559, // 0559..058A; Armenian
-        0x058B, // 058B..058C; Unknown
-        0x058D, // 058D..058F; Armenian
+        0x0557, // 0557; Unknown
+        0x0558, // 0558..058F; Armenian
         0x0590, // 0590; Unknown
-        0x0591, // 0591..05C7; Hebrew
-        0x05C8, // 05C8..05CF; Unknown
+        0x0591, // 0591..05C9; Hebrew
+        0x05CA, // 05CA..05CF; Unknown
         0x05D0, // 05D0..05EA; Hebrew
         0x05EB, // 05EB..05EE; Unknown
         0x05EF, // 05EF..05F4; Hebrew
@@ -577,8 +581,8 @@ public static class UnicodeScriptInfo
         0x0B47, // 0B47..0B48; Oriya
         0x0B49, // 0B49..0B4A; Unknown
         0x0B4B, // 0B4B..0B4D; Oriya
-        0x0B4E, // 0B4E..0B54; Unknown
-        0x0B55, // 0B55..0B57; Oriya
+        0x0B4E, // 0B4E..0B52; Unknown
+        0x0B53, // 0B53..0B57; Oriya
         0x0B58, // 0B58..0B5B; Unknown
         0x0B5C, // 0B5C..0B5D; Oriya
         0x0B5E, // 0B5E; Unknown
@@ -872,10 +876,8 @@ public static class UnicodeScriptInfo
         0x1A9A, // 1A9A..1A9F; Unknown
         0x1AA0, // 1AA0..1AAD; Tai_Tham
         0x1AAE, // 1AAE..1AAF; Unknown
-        0x1AB0, // 1AB0..1ADD; Inherited
-        0x1ADE, // 1ADE..1ADF; Unknown
-        0x1AE0, // 1AE0..1AEB; Inherited
-        0x1AEC, // 1AEC..1AFF; Unknown
+        0x1AB0, // 1AB0..1AF0; Inherited
+        0x1AF1, // 1AF1..1AFF; Unknown
         0x1B00, // 1B00..1B4C; Balinese
         0x1B4D, // 1B4D; Unknown
         0x1B4E, // 1B4E..1B7F; Balinese
@@ -963,12 +965,10 @@ public static class UnicodeScriptInfo
         0x2072, // 2072..2073; Unknown
         0x2074, // 2074..207E; Common
         0x207F, // 207F; Latin
-        0x2080, // 2080..208E; Common
-        0x208F, // 208F; Unknown
-        0x2090, // 2090..209C; Latin
-        0x209D, // 209D..209F; Unknown
-        0x20A0, // 20A0..20C1; Common
-        0x20C2, // 20C2..20CF; Unknown
+        0x2080, // 2080..208F; Common
+        0x2090, // 2090..209F; Latin
+        0x20A0, // 20A0..20C4; Common
+        0x20C5, // 20C5..20CF; Unknown
         0x20D0, // 20D0..20F0; Inherited
         0x20F1, // 20F1..20FF; Unknown
         0x2100, // 2100..2125; Common
@@ -1028,7 +1028,9 @@ public static class UnicodeScriptInfo
         0x2DDF, // 2DDF; Unknown
         0x2DE0, // 2DE0..2DFF; Cyrillic
         0x2E00, // 2E00..2E5D; Common
-        0x2E5E, // 2E5E..2E7F; Unknown
+        0x2E5E, // 2E5E..2E5F; Unknown
+        0x2E60, // 2E60..2E63; Common
+        0x2E64, // 2E64..2E7F; Unknown
         0x2E80, // 2E80..2E99; Han
         0x2E9A, // 2E9A; Unknown
         0x2E9B, // 2E9B..2EF3; Han
@@ -1092,8 +1094,10 @@ public static class UnicodeScriptInfo
         0xA700, // A700..A721; Common
         0xA722, // A722..A787; Latin
         0xA788, // A788..A78A; Common
-        0xA78B, // A78B..A7DC; Latin
-        0xA7DD, // A7DD..A7F0; Unknown
+        0xA78B, // A78B..A7DD; Latin
+        0xA7DE, // A7DE..A7E1; Unknown
+        0xA7E2, // A7E2; Latin
+        0xA7E3, // A7E3..A7F0; Unknown
         0xA7F1, // A7F1..A7FF; Latin
         0xA800, // A800..A82C; Syloti_Nagri
         0xA82D, // A82D..A82F; Unknown
@@ -1151,7 +1155,8 @@ public static class UnicodeScriptInfo
         0xAB65, // AB65; Greek
         0xAB66, // AB66..AB69; Latin
         0xAB6A, // AB6A..AB6B; Common
-        0xAB6C, // AB6C..AB6F; Unknown
+        0xAB6C, // AB6C..AB6D; Latin
+        0xAB6E, // AB6E..AB6F; Unknown
         0xAB70, // AB70..ABBF; Cherokee
         0xABC0, // ABC0..ABED; Meetei_Mayek
         0xABEE, // ABEE..ABEF; Unknown
@@ -1321,8 +1326,8 @@ public static class UnicodeScriptInfo
         0x10786, // 10786; Unknown
         0x10787, // 10787..107B0; Latin
         0x107B1, // 107B1; Unknown
-        0x107B2, // 107B2..107BA; Latin
-        0x107BB, // 107BB..107FF; Unknown
+        0x107B2, // 107B2..107BF; Latin
+        0x107C0, // 107C0..107FF; Unknown
         0x10800, // 10800..10805; Cypriot
         0x10806, // 10806..10807; Unknown
         0x10808, // 10808; Cypriot
@@ -1425,10 +1430,10 @@ public static class UnicodeScriptInfo
         0x10EB0, // 10EB0..10EB1; Yezidi
         0x10EB2, // 10EB2..10EC1; Unknown
         0x10EC2, // 10EC2..10EC7; Arabic
-        0x10EC8, // 10EC8..10ECF; Unknown
-        0x10ED0, // 10ED0..10ED8; Arabic
-        0x10ED9, // 10ED9..10EF9; Unknown
-        0x10EFA, // 10EFA..10EFF; Arabic
+        0x10EC8, // 10EC8; Unknown
+        0x10EC9, // 10EC9..10EEE; Arabic
+        0x10EEF, // 10EEF; Unknown
+        0x10EF0, // 10EF0..10EFF; Arabic
         0x10F00, // 10F00..10F27; Old_Sogdian
         0x10F28, // 10F28..10F2F; Unknown
         0x10F30, // 10F30..10F59; Sogdian
@@ -1597,8 +1602,8 @@ public static class UnicodeScriptInfo
         0x11AB0, // 11AB0..11ABF; Canadian_Aboriginal
         0x11AC0, // 11AC0..11AF8; Pau_Cin_Hau
         0x11AF9, // 11AF9..11AFF; Unknown
-        0x11B00, // 11B00..11B09; Devanagari
-        0x11B0A, // 11B0A..11B5F; Unknown
+        0x11B00, // 11B00..11B0A; Devanagari
+        0x11B0B, // 11B0B..11B5F; Unknown
         0x11B60, // 11B60..11B67; Sharada
         0x11B68, // 11B68..11BBF; Unknown
         0x11BC0, // 11BC0..11BE1; Sunuwar
@@ -1648,7 +1653,9 @@ public static class UnicodeScriptInfo
         0x11DB0, // 11DB0..11DDB; Tolong_Siki
         0x11DDC, // 11DDC..11DDF; Unknown
         0x11DE0, // 11DE0..11DE9; Tolong_Siki
-        0x11DEA, // 11DEA..11EDF; Unknown
+        0x11DEA, // 11DEA..11DEF; Unknown
+        0x11DF0, // 11DF0..11DF1; Bengali
+        0x11DF2, // 11DF2..11EDF; Unknown
         0x11EE0, // 11EE0..11EF8; Makasar
         0x11EF9, // 11EF9..11EFF; Unknown
         0x11F00, // 11F00..11F10; Kawi
@@ -1664,12 +1671,12 @@ public static class UnicodeScriptInfo
         0x11FFF, // 11FFF; Tamil
         0x12000, // 12000..12399; Cuneiform
         0x1239A, // 1239A..123FF; Unknown
-        0x12400, // 12400..1246E; Cuneiform
-        0x1246F, // 1246F; Unknown
-        0x12470, // 12470..12474; Cuneiform
-        0x12475, // 12475..1247F; Unknown
-        0x12480, // 12480..12543; Cuneiform
-        0x12544, // 12544..12F8F; Unknown
+        0x12400, // 12400..12543; Cuneiform
+        0x12544, // 12544..1254F; Unknown
+        0x12550, // 12550..125A7; Cuneiform
+        0x125A8, // 125A8..1264B; Proto_Cuneiform
+        0x1264C, // 1264C..12686; Cuneiform
+        0x12687, // 12687..12F8F; Unknown
         0x12F90, // 12F90..12FF2; Cypro_Minoan
         0x12FF3, // 12FF3..12FFF; Unknown
         0x13000, // 13000..13455; Egyptian_Hieroglyphs
@@ -1727,13 +1734,17 @@ public static class UnicodeScriptInfo
         0x16FF0, // 16FF0..16FF6; Han
         0x16FF7, // 16FF7..16FFF; Unknown
         0x17000, // 17000..18AFF; Tangut
-        0x18B00, // 18B00..18CD5; Khitan_Small_Script
-        0x18CD6, // 18CD6..18CFE; Unknown
+        0x18B00, // 18B00..18CDA; Khitan_Small_Script
+        0x18CDB, // 18CDB..18CFE; Unknown
         0x18CFF, // 18CFF; Khitan_Small_Script
-        0x18D00, // 18D00..18D1E; Tangut
-        0x18D1F, // 18D1F..18D7F; Unknown
+        0x18D00, // 18D00..18D20; Tangut
+        0x18D21, // 18D21..18D7F; Unknown
         0x18D80, // 18D80..18DF2; Tangut
-        0x18DF3, // 18DF3..1AFEF; Unknown
+        0x18DF3, // 18DF3..18DFF; Unknown
+        0x18E00, // 18E00..19191; Jurchen
+        0x19192, // 19192..1919F; Unknown
+        0x191A0, // 191A0..191D2; Jurchen
+        0x191D3, // 191D3..1AFEF; Unknown
         0x1AFF0, // 1AFF0..1AFF3; Katakana
         0x1AFF4, // 1AFF4; Unknown
         0x1AFF5, // 1AFF5..1AFFB; Katakana
@@ -1743,15 +1754,17 @@ public static class UnicodeScriptInfo
         0x1B000, // 1B000; Katakana
         0x1B001, // 1B001..1B11F; Hiragana
         0x1B120, // 1B120..1B122; Katakana
-        0x1B123, // 1B123..1B131; Unknown
+        0x1B123, // 1B123; Hiragana
+        0x1B124, // 1B124..1B128; Katakana
+        0x1B129, // 1B129..1B131; Unknown
         0x1B132, // 1B132; Hiragana
         0x1B133, // 1B133..1B14F; Unknown
         0x1B150, // 1B150..1B152; Hiragana
         0x1B153, // 1B153..1B154; Unknown
         0x1B155, // 1B155; Katakana
         0x1B156, // 1B156..1B163; Unknown
-        0x1B164, // 1B164..1B167; Katakana
-        0x1B168, // 1B168..1B16F; Unknown
+        0x1B164, // 1B164..1B168; Katakana
+        0x1B169, // 1B169..1B16F; Unknown
         0x1B170, // 1B170..1B2FB; Nushu
         0x1B2FC, // 1B2FC..1BBFF; Unknown
         0x1BC00, // 1BC00..1BC6A; Duployan
@@ -1770,9 +1783,11 @@ public static class UnicodeScriptInfo
         0x1CD00, // 1CD00..1CEB3; Common
         0x1CEB4, // 1CEB4..1CEB9; Unknown
         0x1CEBA, // 1CEBA..1CED0; Common
-        0x1CED1, // 1CED1..1CEDF; Unknown
-        0x1CEE0, // 1CEE0..1CEF0; Common
-        0x1CEF1, // 1CEF1..1CEFF; Unknown
+        0x1CED1, // 1CED1; Unknown
+        0x1CED2, // 1CED2..1CED4; Common
+        0x1CED5, // 1CED5..1CEDC; Unknown
+        0x1CEDD, // 1CEDD..1CEFD; Common
+        0x1CEFE, // 1CEFE..1CEFF; Unknown
         0x1CF00, // 1CF00..1CF2D; Inherited
         0x1CF2E, // 1CF2E..1CF2F; Unknown
         0x1CF30, // 1CF30..1CF46; Inherited
@@ -1782,7 +1797,7 @@ public static class UnicodeScriptInfo
         0x1D000, // 1D000..1D0F5; Common
         0x1D0F6, // 1D0F6..1D0FF; Unknown
         0x1D100, // 1D100..1D126; Common
-        0x1D127, // 1D127..1D128; Unknown
+        0x1D127, // 1D127..1D128; Inherited
         0x1D129, // 1D129..1D166; Common
         0x1D167, // 1D167..1D169; Inherited
         0x1D16A, // 1D16A..1D17A; Common
@@ -1791,10 +1806,13 @@ public static class UnicodeScriptInfo
         0x1D185, // 1D185..1D18B; Inherited
         0x1D18C, // 1D18C..1D1A9; Common
         0x1D1AA, // 1D1AA..1D1AD; Inherited
-        0x1D1AE, // 1D1AE..1D1EA; Common
-        0x1D1EB, // 1D1EB..1D1FF; Unknown
+        0x1D1AE, // 1D1AE..1D1FF; Common
         0x1D200, // 1D200..1D245; Greek
-        0x1D246, // 1D246..1D2BF; Unknown
+        0x1D246, // 1D246..1D24F; Unknown
+        0x1D250, // 1D250..1D25A; Common
+        0x1D25B, // 1D25B..1D25C; Inherited
+        0x1D25D, // 1D25D..1D281; Common
+        0x1D282, // 1D282..1D2BF; Unknown
         0x1D2C0, // 1D2C0..1D2D3; Common
         0x1D2D4, // 1D2D4..1D2DF; Unknown
         0x1D2E0, // 1D2E0..1D2F3; Common
@@ -1839,8 +1857,8 @@ public static class UnicodeScriptInfo
         0x1D547, // 1D547..1D549; Unknown
         0x1D54A, // 1D54A..1D550; Common
         0x1D551, // 1D551; Unknown
-        0x1D552, // 1D552..1D6A5; Common
-        0x1D6A6, // 1D6A6..1D6A7; Unknown
+        0x1D552, // 1D552..1D6A6; Common
+        0x1D6A7, // 1D6A7; Unknown
         0x1D6A8, // 1D6A8..1D7CB; Common
         0x1D7CC, // 1D7CC..1D7CD; Unknown
         0x1D7CE, // 1D7CE..1D7FF; Common
@@ -1849,11 +1867,16 @@ public static class UnicodeScriptInfo
         0x1DA9B, // 1DA9B..1DA9F; SignWriting
         0x1DAA0, // 1DAA0; Unknown
         0x1DAA1, // 1DAA1..1DAAF; SignWriting
-        0x1DAB0, // 1DAB0..1DEFF; Unknown
-        0x1DF00, // 1DF00..1DF1E; Latin
-        0x1DF1F, // 1DF1F..1DF24; Unknown
-        0x1DF25, // 1DF25..1DF2A; Latin
-        0x1DF2B, // 1DF2B..1DFFF; Unknown
+        0x1DAB0, // 1DAB0..1DAFF; Unknown
+        0x1DB00, // 1DB00..1DB1C; Common
+        0x1DB1D, // 1DB1D..1DEFF; Unknown
+        0x1DF00, // 1DF00..1DF81; Latin
+        0x1DF82, // 1DF82..1DF8F; Unknown
+        0x1DF90, // 1DF90..1DF96; Latin
+        0x1DF97, // 1DF97..1DFCC; Unknown
+        0x1DFCD, // 1DFCD..1DFF2; Latin
+        0x1DFF3, // 1DFF3..1DFF4; Greek
+        0x1DFF5, // 1DFF5..1DFFF; Latin
         0x1E000, // 1E000..1E006; Glagolitic
         0x1E007, // 1E007; Unknown
         0x1E008, // 1E008..1E018; Glagolitic
@@ -1996,8 +2019,8 @@ public static class UnicodeScriptInfo
         0x1F0D0, // 1F0D0; Unknown
         0x1F0D1, // 1F0D1..1F0F5; Common
         0x1F0F6, // 1F0F6..1F0FF; Unknown
-        0x1F100, // 1F100..1F1AD; Common
-        0x1F1AE, // 1F1AE..1F1E5; Unknown
+        0x1F100, // 1F100..1F1AE; Common
+        0x1F1AF, // 1F1AF..1F1E5; Unknown
         0x1F1E6, // 1F1E6..1F1FF; Common
         0x1F200, // 1F200; Hiragana
         0x1F201, // 1F201..1F202; Common
@@ -2010,19 +2033,17 @@ public static class UnicodeScriptInfo
         0x1F252, // 1F252..1F25F; Unknown
         0x1F260, // 1F260..1F265; Common
         0x1F266, // 1F266..1F2FF; Unknown
-        0x1F300, // 1F300..1F6D8; Common
-        0x1F6D9, // 1F6D9..1F6DB; Unknown
+        0x1F300, // 1F300..1F6D9; Common
+        0x1F6DA, // 1F6DA..1F6DB; Unknown
         0x1F6DC, // 1F6DC..1F6EC; Common
         0x1F6ED, // 1F6ED..1F6EF; Unknown
         0x1F6F0, // 1F6F0..1F6FC; Common
         0x1F6FD, // 1F6FD..1F6FF; Unknown
-        0x1F700, // 1F700..1F7D9; Common
-        0x1F7DA, // 1F7DA..1F7DF; Unknown
+        0x1F700, // 1F700..1F7DB; Common
+        0x1F7DC, // 1F7DC..1F7DF; Unknown
         0x1F7E0, // 1F7E0..1F7EB; Common
         0x1F7EC, // 1F7EC..1F7EF; Unknown
-        0x1F7F0, // 1F7F0; Common
-        0x1F7F1, // 1F7F1..1F7FF; Unknown
-        0x1F800, // 1F800..1F80B; Common
+        0x1F7F0, // 1F7F0..1F80B; Common
         0x1F80C, // 1F80C..1F80F; Unknown
         0x1F810, // 1F810..1F847; Common
         0x1F848, // 1F848..1F84F; Unknown
@@ -2044,26 +2065,24 @@ public static class UnicodeScriptInfo
         0x1FA6E, // 1FA6E..1FA6F; Unknown
         0x1FA70, // 1FA70..1FA7C; Common
         0x1FA7D, // 1FA7D..1FA7F; Unknown
-        0x1FA80, // 1FA80..1FA8A; Common
-        0x1FA8B, // 1FA8B..1FA8D; Unknown
-        0x1FA8E, // 1FA8E..1FAC6; Common
+        0x1FA80, // 1FA80..1FAC6; Common
         0x1FAC7, // 1FAC7; Unknown
         0x1FAC8, // 1FAC8; Common
-        0x1FAC9, // 1FAC9..1FACC; Unknown
-        0x1FACD, // 1FACD..1FADC; Common
-        0x1FADD, // 1FADD..1FADE; Unknown
-        0x1FADF, // 1FADF..1FAEA; Common
-        0x1FAEB, // 1FAEB..1FAEE; Unknown
-        0x1FAEF, // 1FAEF..1FAF8; Common
-        0x1FAF9, // 1FAF9..1FAFF; Unknown
+        0x1FAC9, // 1FAC9..1FACB; Unknown
+        0x1FACC, // 1FACC..1FADD; Common
+        0x1FADE, // 1FADE; Unknown
+        0x1FADF, // 1FADF..1FAEB; Common
+        0x1FAEC, // 1FAEC..1FAEE; Unknown
+        0x1FAEF, // 1FAEF..1FAFA; Common
+        0x1FAFB, // 1FAFB..1FAFF; Unknown
         0x1FB00, // 1FB00..1FB92; Common
         0x1FB93, // 1FB93; Unknown
         0x1FB94, // 1FB94..1FBFA; Common
         0x1FBFB, // 1FBFB..1FFFF; Unknown
         0x20000, // 20000..2A6DF; Han
         0x2A6E0, // 2A6E0..2A6FF; Unknown
-        0x2A700, // 2A700..2B81D; Han
-        0x2B81E, // 2B81E..2B81F; Unknown
+        0x2A700, // 2A700..2B81E; Han
+        0x2B81F, // 2B81F; Unknown
         0x2B820, // 2B820..2CEAD; Han
         0x2CEAE, // 2CEAE..2CEAF; Unknown
         0x2CEB0, // 2CEB0..2EBE0; Han
@@ -2075,7 +2094,9 @@ public static class UnicodeScriptInfo
         0x30000, // 30000..3134A; Han
         0x3134B, // 3134B..3134F; Unknown
         0x31350, // 31350..33479; Han
-        0x3347A, // 3347A..E0000; Unknown
+        0x3347A, // 3347A..3CFFF; Unknown
+        0x3D000, // 3D000..3FC3F; Seal
+        0x3FC40, // 3FC40..E0000; Unknown
         0xE0001, // E0001; Common
         0xE0002, // E0002..E001F; Unknown
         0xE0020, // E0020..E007F; Common
@@ -2132,13 +2153,11 @@ public static class UnicodeScriptInfo
         Cyrillic,	// 0487..052F
         Unknown,	// 0530
         Armenian,	// 0531..0556
-        Unknown,	// 0557..0558
-        Armenian,	// 0559..058A
-        Unknown,	// 058B..058C
-        Armenian,	// 058D..058F
+        Unknown,	// 0557
+        Armenian,	// 0558..058F
         Unknown,	// 0590
-        Hebrew,	// 0591..05C7
-        Unknown,	// 05C8..05CF
+        Hebrew,	// 0591..05C9
+        Unknown,	// 05CA..05CF
         Hebrew,	// 05D0..05EA
         Unknown,	// 05EB..05EE
         Hebrew,	// 05EF..05F4
@@ -2298,8 +2317,8 @@ public static class UnicodeScriptInfo
         Oriya,	// 0B47..0B48
         Unknown,	// 0B49..0B4A
         Oriya,	// 0B4B..0B4D
-        Unknown,	// 0B4E..0B54
-        Oriya,	// 0B55..0B57
+        Unknown,	// 0B4E..0B52
+        Oriya,	// 0B53..0B57
         Unknown,	// 0B58..0B5B
         Oriya,	// 0B5C..0B5D
         Unknown,	// 0B5E
@@ -2593,10 +2612,8 @@ public static class UnicodeScriptInfo
         Unknown,	// 1A9A..1A9F
         TaiTham,	// 1AA0..1AAD
         Unknown,	// 1AAE..1AAF
-        Inherited,	// 1AB0..1ADD
-        Unknown,	// 1ADE..1ADF
-        Inherited,	// 1AE0..1AEB
-        Unknown,	// 1AEC..1AFF
+        Inherited,	// 1AB0..1AF0
+        Unknown,	// 1AF1..1AFF
         Balinese,	// 1B00..1B4C
         Unknown,	// 1B4D
         Balinese,	// 1B4E..1B7F
@@ -2684,12 +2701,10 @@ public static class UnicodeScriptInfo
         Unknown,	// 2072..2073
         Common,	// 2074..207E
         Latin,	// 207F
-        Common,	// 2080..208E
-        Unknown,	// 208F
-        Latin,	// 2090..209C
-        Unknown,	// 209D..209F
-        Common,	// 20A0..20C1
-        Unknown,	// 20C2..20CF
+        Common,	// 2080..208F
+        Latin,	// 2090..209F
+        Common,	// 20A0..20C4
+        Unknown,	// 20C5..20CF
         Inherited,	// 20D0..20F0
         Unknown,	// 20F1..20FF
         Common,	// 2100..2125
@@ -2749,7 +2764,9 @@ public static class UnicodeScriptInfo
         Unknown,	// 2DDF
         Cyrillic,	// 2DE0..2DFF
         Common,	// 2E00..2E5D
-        Unknown,	// 2E5E..2E7F
+        Unknown,	// 2E5E..2E5F
+        Common,	// 2E60..2E63
+        Unknown,	// 2E64..2E7F
         Han,	// 2E80..2E99
         Unknown,	// 2E9A
         Han,	// 2E9B..2EF3
@@ -2813,8 +2830,10 @@ public static class UnicodeScriptInfo
         Common,	// A700..A721
         Latin,	// A722..A787
         Common,	// A788..A78A
-        Latin,	// A78B..A7DC
-        Unknown,	// A7DD..A7F0
+        Latin,	// A78B..A7DD
+        Unknown,	// A7DE..A7E1
+        Latin,	// A7E2
+        Unknown,	// A7E3..A7F0
         Latin,	// A7F1..A7FF
         SylotiNagri,	// A800..A82C
         Unknown,	// A82D..A82F
@@ -2872,7 +2891,8 @@ public static class UnicodeScriptInfo
         Greek,	// AB65
         Latin,	// AB66..AB69
         Common,	// AB6A..AB6B
-        Unknown,	// AB6C..AB6F
+        Latin,	// AB6C..AB6D
+        Unknown,	// AB6E..AB6F
         Cherokee,	// AB70..ABBF
         MeeteiMayek,	// ABC0..ABED
         Unknown,	// ABEE..ABEF
@@ -3042,8 +3062,8 @@ public static class UnicodeScriptInfo
         Unknown,	// 10786
         Latin,	// 10787..107B0
         Unknown,	// 107B1
-        Latin,	// 107B2..107BA
-        Unknown,	// 107BB..107FF
+        Latin,	// 107B2..107BF
+        Unknown,	// 107C0..107FF
         Cypriot,	// 10800..10805
         Unknown,	// 10806..10807
         Cypriot,	// 10808
@@ -3146,10 +3166,10 @@ public static class UnicodeScriptInfo
         Yezidi,	// 10EB0..10EB1
         Unknown,	// 10EB2..10EC1
         Arabic,	// 10EC2..10EC7
-        Unknown,	// 10EC8..10ECF
-        Arabic,	// 10ED0..10ED8
-        Unknown,	// 10ED9..10EF9
-        Arabic,	// 10EFA..10EFF
+        Unknown,	// 10EC8
+        Arabic,	// 10EC9..10EEE
+        Unknown,	// 10EEF
+        Arabic,	// 10EF0..10EFF
         OldSogdian,	// 10F00..10F27
         Unknown,	// 10F28..10F2F
         Sogdian,	// 10F30..10F59
@@ -3318,8 +3338,8 @@ public static class UnicodeScriptInfo
         CanadianAboriginal,	// 11AB0..11ABF
         PauCinHau,	// 11AC0..11AF8
         Unknown,	// 11AF9..11AFF
-        Devanagari,	// 11B00..11B09
-        Unknown,	// 11B0A..11B5F
+        Devanagari,	// 11B00..11B0A
+        Unknown,	// 11B0B..11B5F
         Sharada,	// 11B60..11B67
         Unknown,	// 11B68..11BBF
         Sunuwar,	// 11BC0..11BE1
@@ -3369,7 +3389,9 @@ public static class UnicodeScriptInfo
         TolongSiki,	// 11DB0..11DDB
         Unknown,	// 11DDC..11DDF
         TolongSiki,	// 11DE0..11DE9
-        Unknown,	// 11DEA..11EDF
+        Unknown,	// 11DEA..11DEF
+        Bengali,	// 11DF0..11DF1
+        Unknown,	// 11DF2..11EDF
         Makasar,	// 11EE0..11EF8
         Unknown,	// 11EF9..11EFF
         Kawi,	// 11F00..11F10
@@ -3385,12 +3407,12 @@ public static class UnicodeScriptInfo
         Tamil,	// 11FFF
         Cuneiform,	// 12000..12399
         Unknown,	// 1239A..123FF
-        Cuneiform,	// 12400..1246E
-        Unknown,	// 1246F
-        Cuneiform,	// 12470..12474
-        Unknown,	// 12475..1247F
-        Cuneiform,	// 12480..12543
-        Unknown,	// 12544..12F8F
+        Cuneiform,	// 12400..12543
+        Unknown,	// 12544..1254F
+        Cuneiform,	// 12550..125A7
+        ProtoCuneiform,	// 125A8..1264B
+        Cuneiform,	// 1264C..12686
+        Unknown,	// 12687..12F8F
         CyproMinoan,	// 12F90..12FF2
         Unknown,	// 12FF3..12FFF
         EgyptianHieroglyphs,	// 13000..13455
@@ -3448,13 +3470,17 @@ public static class UnicodeScriptInfo
         Han,	// 16FF0..16FF6
         Unknown,	// 16FF7..16FFF
         Tangut,	// 17000..18AFF
-        KhitanSmallScript,	// 18B00..18CD5
-        Unknown,	// 18CD6..18CFE
+        KhitanSmallScript,	// 18B00..18CDA
+        Unknown,	// 18CDB..18CFE
         KhitanSmallScript,	// 18CFF
-        Tangut,	// 18D00..18D1E
-        Unknown,	// 18D1F..18D7F
+        Tangut,	// 18D00..18D20
+        Unknown,	// 18D21..18D7F
         Tangut,	// 18D80..18DF2
-        Unknown,	// 18DF3..1AFEF
+        Unknown,	// 18DF3..18DFF
+        Jurchen,	// 18E00..19191
+        Unknown,	// 19192..1919F
+        Jurchen,	// 191A0..191D2
+        Unknown,	// 191D3..1AFEF
         Katakana,	// 1AFF0..1AFF3
         Unknown,	// 1AFF4
         Katakana,	// 1AFF5..1AFFB
@@ -3464,15 +3490,17 @@ public static class UnicodeScriptInfo
         Katakana,	// 1B000
         Hiragana,	// 1B001..1B11F
         Katakana,	// 1B120..1B122
-        Unknown,	// 1B123..1B131
+        Hiragana,	// 1B123
+        Katakana,	// 1B124..1B128
+        Unknown,	// 1B129..1B131
         Hiragana,	// 1B132
         Unknown,	// 1B133..1B14F
         Hiragana,	// 1B150..1B152
         Unknown,	// 1B153..1B154
         Katakana,	// 1B155
         Unknown,	// 1B156..1B163
-        Katakana,	// 1B164..1B167
-        Unknown,	// 1B168..1B16F
+        Katakana,	// 1B164..1B168
+        Unknown,	// 1B169..1B16F
         Nushu,	// 1B170..1B2FB
         Unknown,	// 1B2FC..1BBFF
         Duployan,	// 1BC00..1BC6A
@@ -3491,9 +3519,11 @@ public static class UnicodeScriptInfo
         Common,	// 1CD00..1CEB3
         Unknown,	// 1CEB4..1CEB9
         Common,	// 1CEBA..1CED0
-        Unknown,	// 1CED1..1CEDF
-        Common,	// 1CEE0..1CEF0
-        Unknown,	// 1CEF1..1CEFF
+        Unknown,	// 1CED1
+        Common,	// 1CED2..1CED4
+        Unknown,	// 1CED5..1CEDC
+        Common,	// 1CEDD..1CEFD
+        Unknown,	// 1CEFE..1CEFF
         Inherited,	// 1CF00..1CF2D
         Unknown,	// 1CF2E..1CF2F
         Inherited,	// 1CF30..1CF46
@@ -3503,7 +3533,7 @@ public static class UnicodeScriptInfo
         Common,	// 1D000..1D0F5
         Unknown,	// 1D0F6..1D0FF
         Common,	// 1D100..1D126
-        Unknown,	// 1D127..1D128
+        Inherited,	// 1D127..1D128
         Common,	// 1D129..1D166
         Inherited,	// 1D167..1D169
         Common,	// 1D16A..1D17A
@@ -3512,10 +3542,13 @@ public static class UnicodeScriptInfo
         Inherited,	// 1D185..1D18B
         Common,	// 1D18C..1D1A9
         Inherited,	// 1D1AA..1D1AD
-        Common,	// 1D1AE..1D1EA
-        Unknown,	// 1D1EB..1D1FF
+        Common,	// 1D1AE..1D1FF
         Greek,	// 1D200..1D245
-        Unknown,	// 1D246..1D2BF
+        Unknown,	// 1D246..1D24F
+        Common,	// 1D250..1D25A
+        Inherited,	// 1D25B..1D25C
+        Common,	// 1D25D..1D281
+        Unknown,	// 1D282..1D2BF
         Common,	// 1D2C0..1D2D3
         Unknown,	// 1D2D4..1D2DF
         Common,	// 1D2E0..1D2F3
@@ -3560,8 +3593,8 @@ public static class UnicodeScriptInfo
         Unknown,	// 1D547..1D549
         Common,	// 1D54A..1D550
         Unknown,	// 1D551
-        Common,	// 1D552..1D6A5
-        Unknown,	// 1D6A6..1D6A7
+        Common,	// 1D552..1D6A6
+        Unknown,	// 1D6A7
         Common,	// 1D6A8..1D7CB
         Unknown,	// 1D7CC..1D7CD
         Common,	// 1D7CE..1D7FF
@@ -3570,11 +3603,16 @@ public static class UnicodeScriptInfo
         SignWriting,	// 1DA9B..1DA9F
         Unknown,	// 1DAA0
         SignWriting,	// 1DAA1..1DAAF
-        Unknown,	// 1DAB0..1DEFF
-        Latin,	// 1DF00..1DF1E
-        Unknown,	// 1DF1F..1DF24
-        Latin,	// 1DF25..1DF2A
-        Unknown,	// 1DF2B..1DFFF
+        Unknown,	// 1DAB0..1DAFF
+        Common,	// 1DB00..1DB1C
+        Unknown,	// 1DB1D..1DEFF
+        Latin,	// 1DF00..1DF81
+        Unknown,	// 1DF82..1DF8F
+        Latin,	// 1DF90..1DF96
+        Unknown,	// 1DF97..1DFCC
+        Latin,	// 1DFCD..1DFF2
+        Greek,	// 1DFF3..1DFF4
+        Latin,	// 1DFF5..1DFFF
         Glagolitic,	// 1E000..1E006
         Unknown,	// 1E007
         Glagolitic,	// 1E008..1E018
@@ -3717,8 +3755,8 @@ public static class UnicodeScriptInfo
         Unknown,	// 1F0D0
         Common,	// 1F0D1..1F0F5
         Unknown,	// 1F0F6..1F0FF
-        Common,	// 1F100..1F1AD
-        Unknown,	// 1F1AE..1F1E5
+        Common,	// 1F100..1F1AE
+        Unknown,	// 1F1AF..1F1E5
         Common,	// 1F1E6..1F1FF
         Hiragana,	// 1F200
         Common,	// 1F201..1F202
@@ -3731,19 +3769,17 @@ public static class UnicodeScriptInfo
         Unknown,	// 1F252..1F25F
         Common,	// 1F260..1F265
         Unknown,	// 1F266..1F2FF
-        Common,	// 1F300..1F6D8
-        Unknown,	// 1F6D9..1F6DB
+        Common,	// 1F300..1F6D9
+        Unknown,	// 1F6DA..1F6DB
         Common,	// 1F6DC..1F6EC
         Unknown,	// 1F6ED..1F6EF
         Common,	// 1F6F0..1F6FC
         Unknown,	// 1F6FD..1F6FF
-        Common,	// 1F700..1F7D9
-        Unknown,	// 1F7DA..1F7DF
+        Common,	// 1F700..1F7DB
+        Unknown,	// 1F7DC..1F7DF
         Common,	// 1F7E0..1F7EB
         Unknown,	// 1F7EC..1F7EF
-        Common,	// 1F7F0
-        Unknown,	// 1F7F1..1F7FF
-        Common,	// 1F800..1F80B
+        Common,	// 1F7F0..1F80B
         Unknown,	// 1F80C..1F80F
         Common,	// 1F810..1F847
         Unknown,	// 1F848..1F84F
@@ -3765,26 +3801,24 @@ public static class UnicodeScriptInfo
         Unknown,	// 1FA6E..1FA6F
         Common,	// 1FA70..1FA7C
         Unknown,	// 1FA7D..1FA7F
-        Common,	// 1FA80..1FA8A
-        Unknown,	// 1FA8B..1FA8D
-        Common,	// 1FA8E..1FAC6
+        Common,	// 1FA80..1FAC6
         Unknown,	// 1FAC7
         Common,	// 1FAC8
-        Unknown,	// 1FAC9..1FACC
-        Common,	// 1FACD..1FADC
-        Unknown,	// 1FADD..1FADE
-        Common,	// 1FADF..1FAEA
-        Unknown,	// 1FAEB..1FAEE
-        Common,	// 1FAEF..1FAF8
-        Unknown,	// 1FAF9..1FAFF
+        Unknown,	// 1FAC9..1FACB
+        Common,	// 1FACC..1FADD
+        Unknown,	// 1FADE
+        Common,	// 1FADF..1FAEB
+        Unknown,	// 1FAEC..1FAEE
+        Common,	// 1FAEF..1FAFA
+        Unknown,	// 1FAFB..1FAFF
         Common,	// 1FB00..1FB92
         Unknown,	// 1FB93
         Common,	// 1FB94..1FBFA
         Unknown,	// 1FBFB..1FFFF
         Han,	// 20000..2A6DF
         Unknown,	// 2A6E0..2A6FF
-        Han,	// 2A700..2B81D
-        Unknown,	// 2B81E..2B81F
+        Han,	// 2A700..2B81E
+        Unknown,	// 2B81F
         Han,	// 2B820..2CEAD
         Unknown,	// 2CEAE..2CEAF
         Han,	// 2CEB0..2EBE0
@@ -3796,7 +3830,9 @@ public static class UnicodeScriptInfo
         Han,	// 30000..3134A
         Unknown,	// 3134B..3134F
         Han,	// 31350..33479
-        Unknown,	// 3347A..E0000
+        Unknown,	// 3347A..3CFFF
+        Seal,	// 3D000..3FC3F
+        Unknown,	// 3FC40..E0000
         Common,	// E0001
         Unknown,	// E0002..E001F
         Common,	// E0020..E007F
