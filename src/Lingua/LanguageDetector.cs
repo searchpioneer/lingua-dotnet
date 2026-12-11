@@ -80,7 +80,7 @@ public sealed partial class LanguageDetector
 	private readonly double _minimumRelativeDistance;
 	private readonly bool _isLowAccuracyModeEnabled;
 	private readonly Dictionary<Alphabet, Language> _oneLanguageAlphabets;
-	private readonly IEnumerable<Language> _languagesWithUniqueCharacters;
+	private readonly (Language Language, string Characters)[] _languagesWithUniqueCharacters;
 	private readonly string _languageModelsDirectory;
 
 	private static readonly int[] LowAccuracyRange = [3];
@@ -100,7 +100,10 @@ public sealed partial class LanguageDetector
 		_isLowAccuracyModeEnabled = isLowAccuracyModeEnabled;
 		_oneLanguageAlphabets = AlphabetExtensions.AllSupportingExactlyOneLanguage()
 			.Where(a => languages.Contains(a.Value)).ToDictionary();
-		_languagesWithUniqueCharacters = languages.Where(l => !string.IsNullOrWhiteSpace(l.UniqueCharacters()));
+		_languagesWithUniqueCharacters = languages
+			.Where(l => !string.IsNullOrWhiteSpace(l.UniqueCharacters()))
+			.Select(l => (l, l.UniqueCharacters()!))
+			.ToArray();
 		_languageModelsDirectory = languageModelsDirectory ?? Path.Combine(AppContext.BaseDirectory, "Lingua", "LanguageModels");
 
 		if (isEveryLanguageModelPreloaded)
@@ -609,8 +612,8 @@ public sealed partial class LanguageDetector
 
 		foreach (var (characters, mappedLanguages) in CharsToLanguagesMapping)
 		{
-			var relevantLanguages = mappedLanguages.Intersect(filteredLanguages).ToList();
 			var charactersSpan = characters.AsSpan();
+			var matchingCharacterCount = 0;
 
 			foreach (var word in words)
 			{
@@ -618,11 +621,19 @@ public sealed partial class LanguageDetector
 				foreach (var ch in charactersSpan)
 				{
 					if (wordSpan.Contains(ch))
-					{
-						foreach (var language in relevantLanguages)
-							languageCounts.IncrementCounter(language);
-					}
+						matchingCharacterCount++;
 				}
+			}
+
+			// Every relevant language receives the same votes for this mapping.
+			// Count each character once per word, then apply the total without an intersection set.
+			if (matchingCharacterCount == 0)
+				continue;
+
+			foreach (var language in mappedLanguages)
+			{
+				if (filteredLanguages.Contains(language))
+					languageCounts.IncrementCounter(language, matchingCharacterCount);
 			}
 		}
 
@@ -664,8 +675,11 @@ public sealed partial class LanguageDetector
 						wordLanguageCounts.IncrementCounter(Japanese);
 					else if (Alphabet.Latin.Matches(script) || Alphabet.Cyrillic.Matches(script) || Alphabet.Devanagari.Matches(script))
 					{
-						foreach (var language in _languagesWithUniqueCharacters.Where(l => l.UniqueCharacters()?.Contains(ch) ?? false))
-							wordLanguageCounts.IncrementCounter(language);
+						foreach (var (language, characters) in _languagesWithUniqueCharacters)
+						{
+							if (characters.Contains(ch))
+								wordLanguageCounts.IncrementCounter(language);
+						}
 					}
 				}
 			}
