@@ -100,7 +100,13 @@ internal static class AlphabetExtensions
 	public static bool Matches(this Alphabet alphabet, string text)
 	{
 		var unicodeScript = alphabet.Script();
-		return text.All(ch => ch.GetScript() == unicodeScript);
+		foreach (var ch in text)
+		{
+			if (ch.GetScript() != unicodeScript)
+				return false;
+		}
+
+		return true;
 	}
 
 	/// <summary>
